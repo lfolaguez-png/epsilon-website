@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Epsilon Studio website</title>
+<meta name="claude:search" content="A dark, sharp website for a small game studio called Epsilon Studio. It opens with a wide silver emblem banner, a live stats bar, the top short-form video from each platform, socials, a Discord invite band and a team section. Styled like a gaming studio landing page in black, white and red.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050506;--bg2:#0d0d10;--line:#222228;--ink:#f4f4f6;--dim:#a3a3ad;--red:#ff2d46;--white:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.disp{font-family:Michroma,"Eurostile","Arial Black",sans-serif;font-weight:400;line-height:1.1;margin:0}
+h2{font-size:clamp(26px,3.6vw,42px)}
+h3{font-size:18px}
+p{margin:0}
+a{color:inherit}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;font:700 15px Inter,sans-serif;text-decoration:none;border:1px solid var(--white);color:var(--white);clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);transition:background .2s,color .2s}
+.btn.solid{background:var(--white);color:#000}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn:hover{background:var(--white);color:#000}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:4px 10px;background:var(--red);color:#fff;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+.ph{display:inline-block;font-size:13px;color:var(--dim);border:1px dashed #55555f;padding:2px 8px;margin-top:6px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:rgba(5,5,6,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px;padding-inline:max(5vw,16px)}
+nav .logo{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+nav .logo img{width:40px;height:40px;mix-blend-mode:screen}
+nav .logo span{font-family:Michroma,sans-serif;font-size:15px;letter-spacing:.3em}
+nav .links{display:flex;gap:22px}
+nav .links a{text-decoration:none;color:var(--dim);font-weight:500}
+nav .links a:hover{color:var(--white)}
+nav .btn{min-height:40px;padding:0 16px}
+@media(max-width:760px){nav .links{display:none}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 75% 40%,#1c1c24 0%,#0a0a0d 45%,#050506 75%);border-bottom:1px solid var(--line)}
+.hero{padding-top:clamp(32px,4vw,56px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
+.hero h1{font-size:clamp(30px,4.4vw,52px)}
+.hero .lead{font-size:clamp(17px,1.6vw,20px);color:var(--dim);max-width:34em;margin:18px auto 30px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.hero .art{position:relative;aspect-ratio:1/1;width:min(100%,78vh,860px);margin-bottom:28px;order:-1}
+.hero .art svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .art img{position:absolute;left:3%;top:1%;width:94%;mix-blend-mode:screen;filter:drop-shadow(0 0 60px rgba(255,255,255,.2))}
+.bolt{animation:flash 6s infinite}
+@keyframes flash{0%,88%,100%{opacity:0}89%,91%{opacity:1}90%{opacity:.3}}
+.drift{animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateX(-24px)}}
+@media(prefers-reduced-motion:reduce){.bolt,.drift{animation:none}html{scroll-behavior:auto}}
+
+.banner{background:#000;border-bottom:1px solid var(--line)}
+.banner img{width:100%;aspect-ratio:3/1;min-height:200px;max-height:72vh;object-fit:cover;object-position:center}
+/* stats */
+.stats{background:#2a2a30;color:var(--ink)}
+.stats .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;text-align:center}
+.stat b{display:block;font-family:Michroma,sans-serif;font-weight:400;font-size:clamp(30px,4vw,52px);line-height:1}
+.stat b em{font-style:normal;color:var(--red)}
+.stat span{display:block;margin-top:10px;font-weight:500;color:#c9c9d1}
+.stat small{display:block;margin-top:4px;font-size:13px;color:#9a9aa4}
+.live{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--red);margin-right:8px;vertical-align:middle}
+
+/* videos */
+.videos{background:var(--bg2);border-block:1px solid var(--line)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:32px}
+.head p{color:var(--dim);max-width:34em;margin-top:10px}
+.reel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:900px}
+@media(max-width:640px){.reel{grid-template-columns:minmax(0,1fr);max-width:320px;margin:0 auto}}
+.vid{display:block;aspect-ratio:9/16;position:relative;border:1px solid var(--line);background:#000;overflow:hidden;text-decoration:none}
+.vid svg{position:absolute;inset:0;width:100%;height:100%}
+.vid .meta{position:absolute;left:0;right:0;bottom:0;padding:16px;background:linear-gradient(transparent,rgba(0,0,0,.9))}
+.vid .meta b{display:block;font-size:16px;line-height:1.3}
+.vid .meta span{font-size:13px;color:var(--dim)}
+.vid .plat{position:absolute;top:12px;left:12px;font-size:13px;font-weight:700;background:rgba(0,0,0,.7);border:1px solid #444;padding:3px 9px}
+.vid .play{position:absolute;left:50%;top:44%;width:58px;height:58px;margin:-29px 0 0 -29px;border:2px solid #fff;border-radius:50%;display:grid;place-items:center}
+.vid .play::after{content:"";border-left:16px solid #fff;border-block:10px solid transparent;margin-left:4px}
+.reelnav{display:flex;gap:8px}
+.reelnav button{width:48px;height:48px;background:transparent;border:1px solid #555;color:#fff;font-size:20px;cursor:pointer}
+.reelnav button:hover{border-color:#fff}
+.reelnav button:focus-visible{outline:2px solid var(--red)}
+.note{font-size:13px;color:var(--dim);margin-top:14px}
+
+/* socials */
+.socials .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.soc{display:flex;gap:16px;align-items:center;padding:20px;border:1px solid var(--line);background:var(--bg2);text-decoration:none;transition:border-color .2s,transform .2s}
+.soc:hover{border-color:#fff;transform:translateY(-2px)}
+.soc svg{flex:none;width:40px;height:40px}
+.soc b{display:block;font-size:17px}
+.soc span{font-size:14px;color:var(--dim)}
+
+/* discord */
+.discord{background:var(--red);color:#fff;position:relative;overflow:hidden}
+.discord .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:center;position:relative}
+.discord h2{font-size:clamp(30px,4.4vw,54px)}
+.discord p{font-size:18px;margin-top:16px;max-width:32em}
+.discord .roles{display:grid;gap:12px}
+.role{background:rgba(0,0,0,.22);padding:16px 18px;border-left:3px solid #fff}
+.role b{display:block}
+.role span{font-size:15px;opacity:.9}
+.discord .btn{border-color:#fff;background:#fff;color:#000;margin-top:28px}
+.discord .btn:hover{background:#000;color:#fff;border-color:#000}
+.discord .big{position:absolute;right:-6%;top:-30%;width:60%;opacity:.12;pointer-events:none}
+@media(max-width:860px){.discord .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* team */
+.team .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.mem{border:1px solid var(--line);background:var(--bg2);padding-bottom:18px;clip-path:polygon(0 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%)}
+.mem .av{aspect-ratio:1/1;display:grid;place-items:center;font-family:Michroma,sans-serif;font-size:clamp(36px,5vw,58px);color:#000;position:relative;overflow:hidden}
+.mem .av::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-30deg,transparent 0 22px,rgba(0,0,0,.07) 22px 24px)}
+.mem h3{padding:18px 18px 4px}
+.mem p{padding:0 18px;color:var(--dim);font-size:15px}
+@media(max-width:900px){.team .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+footer{border-top:1px solid var(--line);padding:36px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center;color:var(--dim);font-size:14px}
+footer .logo{display:flex;align-items:center;gap:10px;color:var(--ink)}
+footer img{width:34px;mix-blend-mode:screen}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top"><img src="emblem.png" alt=""><span>EPSILON</span></a>
+    <div class="links">
+      <a href="#videos">Videos</a><a href="#socials">Socials</a><a href="#team">Team</a>
+    </div>
+    <a class="btn red" href="https://discord.gg/VK5V2TDzB">Join Discord</a>
+  </div>
+</nav>
+
+<div class="banner"><img src="banner.jpg" alt="Epsilon emblem in silver over a dark orbit"></div>
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <span class="tag">Game studio on Roblox</span>
+      <h1 style="margin-top:20px">Epsilon Studio</h1>
+      <p class="lead">Four friends building games on Roblox and making the videos along the way. Follow everything we make from day one.</p>
+      <div class="ctas">
+        <a class="btn solid" href="#videos">Watch our videos</a>
+        <a class="btn" href="https://discord.gg/VK5V2TDzB">Join the Discord</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="stats band" style="padding-block:clamp(36px,5vw,64px)">
+  <div class="wrap">
+    <div class="stat"><b id="hours">0</b><span>Hours played</span><small>Across all Epsilon games</small></div>
+    <div class="stat"><b id="players">0</b><span><i class="live"></i>Current players</span><small>Playing right now</small></div>
+  </div>
+</section>
+
+<section class="videos band" id="videos">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>Top videos</h2>
+        <p>Our most-viewed video on each platform. These swap automatically when a new one takes the top spot.</p>
+      </div>
+          </div>
+    <div class="reel" id="reel"></div>
+    <p class="note">Placeholders until the first videos are posted.</p>
+  </div>
+</section>
+
+<section class="socials band" id="socials">
+  <div class="wrap">
+    <div class="head"><div><h2>Follow Epsilon</h2><p>Pick your platform. Same studio, same chaos everywhere.</p></div></div>
+    <div class="grid" id="soc"></div>
+  </div>
+</section>
+
+<section class="discord band" id="discord">
+  <img class="big" src="emblem.png" alt="">
+  <div class="wrap">
+    <div>
+      <h2>Join our Discord</h2>
+      <p>Hang out with the team, vote on what we build next, and be first in line when our first game opens for testing.</p>
+      <a class="btn" href="https://discord.gg/VK5V2TDzB">Join the server</a>
+    </div>
+    <div class="roles">
+      <div class="role"><b>Member</b><span>Chat, polls and first looks at new games</span></div>
+      <div class="role"><b>Tester</b><span>Play early builds and help us fix them</span></div>
+      <div class="role"><b>Community feedback</b><span>Tell us what game you want to see next</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="team band" id="team">
+  <div class="wrap">
+    <div class="head"><div><h2>The team</h2><p>Four of us, one studio. We design, build, film and edit everything ourselves.</p></div></div>
+    <div class="grid" id="mem"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="logo"><img src="emblem.png" alt=""><span class="disp" style="font-size:13px;letter-spacing:.3em">EPSILON</span></span>
+    <span>© 2026 Epsilon Studio. Not affiliated with Roblox Corporation. <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></span>
+  </div>
+</footer>
+
+<script>
+{
+  const vids=[
+    {p:'TikTok',t:'Our most-viewed TikTok',v:'Views will show here',u:'#videos',c:'#ff2d46'},
+    {p:'YouTube Shorts',t:'Our most-viewed Short',v:'Views will show here',u:'#videos',c:'#ffffff'},
+    {p:'Reels',t:'Our most-viewed Reel',v:'Views will show here',u:'#videos',c:'#ff2d46'}
+  ];
+  const art=(c,i)=>`<svg viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice"><rect width="90" height="160" fill="#101014"/><circle cx="${20+i*13%60}" cy="${40+i*17%50}" r="38" fill="${c}" opacity=".18"/><path d="M0 120 q22-14 45-4 q22-12 45 2 v42 h-90z" fill="#1d1d23"/><path d="M${50+i*5%20} 22 l-8 20 h6 l-10 22 l18-28 h-7 l6-14z" fill="${c}" opacity=".7"/></svg>`;
+  const fmt=n=>Intl.NumberFormat('en',{notation:'compact',maximumFractionDigits:1}).format(n||0);
+  const esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+  const safe=u=>/^https:\/\//.test(u||'')?u:'#videos';
+  const draw=()=>{document.getElementById('reel').innerHTML=vids.map((v,i)=>`<a class="vid" href="${v.u}">${art(v.c,i)}${v.img&&v.img!=='#videos'?`<img src="${v.img}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`:''}<span class="plat">${v.p}</span><span class="play"></span><span class="meta"><b>${v.t}</b><span>${v.v}</span></span></a>`).join('')};
+  draw();
+  fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
+    const st=d.stats||{};
+    document.getElementById('hours').textContent=fmt(st.hoursPlayed);
+    document.getElementById('players').textContent=fmt(st.currentPlayers);
+    ['tiktok','youtube','reels'].forEach((k,i)=>{const v=d.videos&&d.videos[k];if(v){vids[i].t=esc(v.title);vids[i].v=fmt(v.views)+' views';vids[i].u=esc(safe(v.url));vids[i].img=esc(safe(v.thumb))}});
+    draw();
+  }).catch(()=>{});
+  const ic={
+    tt:'<svg viewBox="0 0 40 40"><rect width="40" height="40" fill="#000" stroke="#333"/><path d="M23 9v15.5a4.5 4.5 0 1 1-4.5-4.5" fill="none" stroke="#fff" stroke-width="3"/><path d="M23 9c.5 3.5 3 6 6.5 6.3" fill="none" stroke="#ff2d46" stroke-width="3"/></svg>',
+    yt:'<svg viewBox="0 0 40 40"><rect width="40" height="40" fill="#ff2d46"/><rect x="7" y="11" width="26" height="18" rx="5" fill="#fff"/><path d="M17 15v10l9-5z" fill="#ff2d46"/></svg>',
+    ig:'<svg viewBox="0 0 40 40"><rect width="40" height="40" fill="#000" stroke="#333"/><rect x="9" y="9" width="22" height="22" rx="7" fill="none" stroke="#fff" stroke-width="2.6"/><circle cx="20" cy="20" r="5.2" fill="none" stroke="#fff" stroke-width="2.6"/><circle cx="26.5" cy="13.5" r="1.6" fill="#ff2d46"/></svg>',
+    dc:'<svg viewBox="0 0 40 40"><rect width="40" height="40" fill="#fff"/><path d="M11 14q9-5 18 0l2 13q-3 3-6 3l-1.5-2.5q-3.5 1-7 0L15 30q-3 0-6-3z" fill="#000"/><circle cx="16.5" cy="22" r="2" fill="#fff"/><circle cx="23.5" cy="22" r="2" fill="#fff"/></svg>',
+    rb:'<svg viewBox="0 0 40 40"><rect width="40" height="40" fill="#000" stroke="#333"/><rect x="11" y="11" width="18" height="18" fill="#fff" transform="rotate(15 20 20)"/><rect x="17" y="17" width="6" height="6" fill="#000" transform="rotate(15 20 20)"/></svg>'
+  };
+  const socs=[
+    {i:'tt',n:'TikTok',h:'@epsilonstudio',u:'https://www.tiktok.com/@epsilonstudio'},
+    {i:'yt',n:'YouTube',h:'@EpsilonStudio-l2h',u:'https://www.youtube.com/@EpsilonStudio-l2h'},
+    {i:'ig',n:'Instagram',h:'@epsilonstudiobusiness',u:'https://www.instagram.com/epsilonstudiobusiness/'},
+    {i:'dc',n:'Discord',h:'discord.gg/VK5V2TDzB',u:'https://discord.gg/VK5V2TDzB'},
+    {i:'rb',n:'Roblox Community',h:'Epsilon Studio community',u:'https://www.roblox.com/communities/783320598'}
+  ];
+  document.getElementById('soc').innerHTML=socs.map(s=>`<a class="soc" href="${s.u||'#socials'}">${ic[s.i]}<span><b>${s.n}</b><span>${s.h}</span></span></a>`).join('');
+
+  const team=[
+    {n:'Luis',r:'Role to add',c:'#ffffff'},
+    {n:'Gabe2car',r:'Role to add',c:'#ff2d46'},
+    {n:'Eric',r:'Role to add',c:'#ffffff'},
+    {n:'Astro0x',r:'Role to add',c:'#ff2d46'}
+  ];
+  document.getElementById('mem').innerHTML=team.map(m=>`<div class="mem"><div class="av" style="background:${m.c};color:${m.c==='#ffffff'?'#000':'#fff'}">${m.n[0]}</div><h3>${m.n}</h3><p>${m.r}</p></div>`).join('');
+}
+</script>
+</body>
+</html>
