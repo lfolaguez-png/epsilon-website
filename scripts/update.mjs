@@ -28,7 +28,13 @@ async function youtube() {
   const ids = [];
   let page = '';
   do {
-    const r = await getJSON(`https://www.googleapis.com/youtube/v3/playlistItems?part=contentDetails&maxResults=50&playlistId=UUSH${ch.slice(2)}&key=${key}${page && '&pageToken=' + page}`);
+    let r;
+    try {
+      r = await getJSON(`https://www.googleapis.com/youtube/v3/playlistItems?part=contentDetails&maxResults=50&playlistId=UUSH${ch.slice(2)}&key=${key}${page && '&pageToken=' + page}`);
+    } catch (e) {
+      if (e.message.startsWith('404')) { console.log('YouTube: channel found, no Shorts posted yet'); return; }
+      throw e;
+    }
     ids.push(...r.items.map(i => i.contentDetails.videoId));
     page = r.nextPageToken || '';
   } while (page && ids.length < 500);
