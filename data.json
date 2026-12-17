@@ -1,6 +1,9 @@
 {
-  "updated": null,
-  "stats": { "hoursPlayed": 0, "currentPlayers": 0 },
+  "updated": "2026-12-17T06:37:49.503Z",
+  "stats": {
+    "hoursPlayed": 0,
+    "currentPlayers": 0
+  },
   "videos": {
     "tiktok": null,
     "youtube": null,
