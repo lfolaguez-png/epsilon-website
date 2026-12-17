@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Connect TikTok · Epsilon Studio</title><style>body{margin:0;background:#050506;color:#f4f4f6;font:17px/1.6 system-ui,sans-serif}main{max-width:640px;margin:0 auto;padding:48px 20px}h1{font-size:32px;margin:0 0 16px}p{color:#c9c9d1}input{width:100%;font:16px system-ui;padding:12px;background:#111;color:#fff;border:1px solid #444;margin:8px 0 16px}button,.b{display:inline-block;min-height:48px;padding:12px 22px;font:700 16px system-ui;background:#fff;color:#000;border:0;cursor:pointer;text-decoration:none}code{display:block;word-break:break-all;background:#111;border:1px solid #333;padding:14px;margin:12px 0;font-size:15px}img{width:64px}a{color:#fff}</style></head>
+<body><main><img src="emblem.png" alt="Epsilon"><h1>Connect our TikTok</h1>
+<p>This lets the Epsilon Studio website show our most-viewed TikTok. You log in once with the studio's TikTok account and allow read access to its public videos.</p>
+<label for="ck">TikTok app client key</label><input id="ck" autocomplete="off" placeholder="Paste the client key from the TikTok developer portal">
+<button id="go">Log in with TikTok</button>
+<p style="font-size:14px">Only for the Epsilon team. Nothing is posted to TikTok.</p></main>
+<script>{
+const ck=document.getElementById('ck');
+try{ck.value=localStorage.getItem('tt_ck')||''}catch(e){}
+document.getElementById('go').addEventListener('click',()=>{
+ const key=ck.value.trim(); if(!key){ck.focus();return}
+ try{localStorage.setItem('tt_ck',key)}catch(e){}
+ const state=Math.random().toString(36).slice(2);
+ const redirect=location.href.replace(/[^/]*$/,'')+'tiktok-callback.html';
+ location.href='https://www.tiktok.com/v2/auth/authorize/?'+new URLSearchParams({client_key:key,scope:'user.info.basic,video.list',response_type:'code',redirect_uri:redirect,state});
+});
+}</script></body></html>

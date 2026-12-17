@@ -2,6 +2,7 @@
 // plus Roblox player stats, and writes them to data.json for the website.
 // Each source is optional: if its secrets are missing or it fails, the old value is kept.
 import { readFile, writeFile } from 'node:fs/promises';
+import { loadToken, saveToken } from './tiktok-token.mjs';
 
 const env = process.env;
 const FILE = new URL('../data.json', import.meta.url);
@@ -53,13 +54,17 @@ async function youtube() {
 
 // TikTok Display API (needs an approved app and a refresh token from a one-time login).
 async function tiktok() {
-  const { TIKTOK_CLIENT_KEY: ck, TIKTOK_CLIENT_SECRET: cs, TIKTOK_REFRESH_TOKEN: rt } = env;
-  if (!ck || !cs || !rt) return;
+  const { TIKTOK_CLIENT_KEY: ck, TIKTOK_CLIENT_SECRET: cs } = env;
+  if (!ck || !cs) return;
+  const rt = env.TIKTOK_REFRESH_TOKEN || await loadToken(cs);
+  if (!rt) { console.log('TikTok: not connected yet'); return; }
   const tok = await getJSON('https://open.tiktokapis.com/v2/oauth/token/', {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams({ client_key: ck, client_secret: cs, grant_type: 'refresh_token', refresh_token: rt })
   });
+  if (!tok.access_token) throw new Error('TikTok token refresh failed: ' + (tok.error_description || tok.error));
+  if (tok.refresh_token && tok.refresh_token !== rt && !env.TIKTOK_REFRESH_TOKEN) await saveToken(tok.refresh_token, cs);
   const vids = [];
   let cursor, more = true;
   while (more && vids.length < 500) {

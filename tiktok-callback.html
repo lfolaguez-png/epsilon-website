@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TikTok connected · Epsilon Studio</title><style>body{margin:0;background:#050506;color:#f4f4f6;font:17px/1.6 system-ui,sans-serif}main{max-width:640px;margin:0 auto;padding:48px 20px}h1{font-size:32px;margin:0 0 16px}p{color:#c9c9d1}input{width:100%;font:16px system-ui;padding:12px;background:#111;color:#fff;border:1px solid #444;margin:8px 0 16px}button,.b{display:inline-block;min-height:48px;padding:12px 22px;font:700 16px system-ui;background:#fff;color:#000;border:0;cursor:pointer;text-decoration:none}code{display:block;word-break:break-all;background:#111;border:1px solid #333;padding:14px;margin:12px 0;font-size:15px}img{width:64px}a{color:#fff}</style></head>
+<body><main><img src="emblem.png" alt="Epsilon"><h1 id="t">TikTok login finished</h1>
+<p id="m">Copy this code, then run the "Connect TikTok" job on GitHub and paste it in. The code works once and expires in a few minutes.</p>
+<code id="c"></code>
+<p><button id="cp">Copy code</button> <a class="b" href="https://github.com/lfolaguez-png/epsilon-website/actions/workflows/tiktok-connect.yml">Open the Connect TikTok job</a></p>
+<p><a href="./">Back to the website</a></p></main>
+<script>{
+const q=new URLSearchParams(location.search), code=q.get('code')||'', err=q.get('error');
+document.getElementById('c').textContent=code||'(no code)';
+if(err||!code){document.getElementById('t').textContent='TikTok login did not finish';document.getElementById('m').textContent='TikTok said: '+(q.get('error_description')||err||'no code returned')+'. Go back and try again.'}
+document.getElementById('cp').addEventListener('click',()=>{navigator.clipboard.writeText(code).then(()=>{document.getElementById('cp').textContent='Copied'}).catch(()=>{})});
+}</script></body></html>
