@@ -211,9 +211,9 @@ footer img{width:34px;mix-blend-mode:screen}
 <script>
 {
   const vids=[
-    {p:'TikTok',t:'Our most-viewed TikTok',v:'Views will show here',u:'#videos',c:'#ff2d46'},
-    {p:'YouTube Shorts',t:'Our most-viewed Short',v:'Views will show here',u:'#videos',c:'#ffffff'},
-    {p:'Reels',t:'Our most-viewed Reel',v:'Views will show here',u:'#videos',c:'#ff2d46'}
+    {p:'TikTok',t:'Our most-viewed TikTok',v:'First video coming soon',u:'#videos',c:'#ff2d46'},
+    {p:'YouTube Shorts',t:'Our most-viewed Short',v:'First video coming soon',u:'#videos',c:'#ffffff'},
+    {p:'Reels',t:'Our most-viewed Reel',v:'First video coming soon',u:'#videos',c:'#ff2d46'}
   ];
   const art=(c,i)=>`<svg viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice"><rect width="90" height="160" fill="#101014"/><circle cx="${20+i*13%60}" cy="${40+i*17%50}" r="38" fill="${c}" opacity=".18"/><path d="M0 120 q22-14 45-4 q22-12 45 2 v42 h-90z" fill="#1d1d23"/><path d="M${50+i*5%20} 22 l-8 20 h6 l-10 22 l18-28 h-7 l6-14z" fill="${c}" opacity=".7"/></svg>`;
   const fmt=n=>Intl.NumberFormat('en',{notation:'compact',maximumFractionDigits:1}).format(n||0);
