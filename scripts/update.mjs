@@ -15,6 +15,7 @@ async function getJSON(url, opts = {}) {
   return body;
 }
 const short = t => { const s = String(t || '').split(/(?<=[.!?])\s|\n/)[0].trim(); return s.length > 90 ? s.slice(0, 87).trimEnd() + '...' : s; };
+const analytics = { updated: null, youtube: [], tiktok: [], reels: [] };
 const top = list => list.reduce((a, b) => (b && (!a || b.views > a.views) ? b : a), null);
 
 // YouTube Shorts: the "UUSH" playlist holds a channel's Shorts.
@@ -45,12 +46,16 @@ async function youtube() {
     const r = await getJSON(`https://www.googleapis.com/youtube/v3/videos?part=snippet,statistics&id=${ids.slice(i, i + 50).join(',')}&key=${key}`);
     vids.push(...r.items.map(v => ({
       title: v.snippet.title,
+      posted: v.snippet.publishedAt,
+      likes: Number(v.statistics.likeCount || 0),
+      comments: Number(v.statistics.commentCount || 0),
       views: Number(v.statistics.viewCount || 0),
       url: `https://www.youtube.com/shorts/${v.id}`,
       thumb: v.snippet.thumbnails?.high?.url || ''
     })));
   }
-  if (vids.length) data.videos.youtube = top(vids);
+  analytics.youtube = vids;
+  if (vids.length) { const t = top(vids); data.videos.youtube = { title: t.title, views: t.views, url: t.url, thumb: t.thumb }; }
 }
 
 // TikTok Display API (needs an approved app and a refresh token from a one-time login).
@@ -69,7 +74,7 @@ async function tiktok() {
   const vids = [];
   let cursor, more = true;
   while (more && vids.length < 500) {
-    const r = await getJSON('https://open.tiktokapis.com/v2/video/list/?fields=id,title,video_description,view_count,share_url,cover_image_url', {
+    const r = await getJSON('https://open.tiktokapis.com/v2/video/list/?fields=id,title,video_description,view_count,like_count,comment_count,share_count,create_time,share_url,cover_image_url', {
       method: 'POST',
       headers: { Authorization: `Bearer ${tok.access_token}`, 'Content-Type': 'application/json' },
       body: JSON.stringify(cursor ? { max_count: 20, cursor } : { max_count: 20 })
@@ -78,12 +83,17 @@ async function tiktok() {
     vids.push(...(d.videos || []).map(v => ({
       title: short(v.title || v.video_description) || 'TikTok',
       views: v.view_count || 0,
+      likes: v.like_count || 0,
+      comments: v.comment_count || 0,
+      shares: v.share_count || 0,
+      posted: v.create_time ? new Date(v.create_time * 1000).toISOString() : null,
       url: v.share_url,
       thumb: v.cover_image_url || ''
     })));
     more = d.has_more; cursor = d.cursor;
   }
-  if (vids.length) data.videos.tiktok = top(vids);
+  analytics.tiktok = vids.map(({ thumb, ...v }) => ({ ...v, url: (v.url || '').split('?')[0] }));
+  if (vids.length) { const t = top(vids); data.videos.tiktok = { title: t.title, views: t.views, url: t.url, thumb: t.thumb }; }
 }
 
 // Instagram Reels (Business or Creator account, Instagram API with Instagram Login).
@@ -102,6 +112,7 @@ async function reels() {
     } catch (e) { console.warn('Reel insights:', e.message); }
     vids.push({ title: short(m.caption) || 'Reel', views, url: m.permalink, thumb: m.thumbnail_url || '' });
   }
+  analytics.reels = vids.map(({ thumb, ...v }) => v);
   if (vids.length) data.videos.reels = top(vids);
 }
 
@@ -130,4 +141,7 @@ for (const [name, fn] of Object.entries({ youtube, tiktok, reels, roblox })) {
 }
 data.updated = new Date().toISOString();
 await writeFile(FILE, JSON.stringify(data, null, 2) + '\n');
+analytics.updated = data.updated;
+for (const k of ['youtube', 'tiktok', 'reels']) analytics[k].sort((a, b) => b.views - a.views);
+await writeFile(new URL('../analytics.json', import.meta.url), JSON.stringify(analytics, null, 2) + '\n');
 console.log(JSON.stringify(data, null, 2));

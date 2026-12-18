@@ -35,6 +35,6 @@ jobs:
         run: |
           git config user.name "epsilon-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add tiktok-token.enc data.json
+          git add tiktok-token.enc data.json analytics.json
           git diff --cached --quiet || git commit -m "Connect TikTok"
           git push
