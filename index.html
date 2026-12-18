@@ -225,7 +225,7 @@ footer img{width:34px;mix-blend-mode:screen}
     const st=d.stats||{};
     document.getElementById('hours').textContent=fmt(st.hoursPlayed);
     document.getElementById('players').textContent=fmt(st.currentPlayers);
-    ['tiktok','youtube','reels'].forEach((k,i)=>{const v=d.videos&&d.videos[k];if(v){vids[i].t=esc(v.title);vids[i].v=fmt(v.views)+' views';vids[i].u=esc(safe(v.url));vids[i].img=esc(safe(v.thumb))}});
+    ['tiktok','youtube','reels'].forEach((k,i)=>{const v=d.videos&&d.videos[k];if(v){vids[i].t=esc(v.title);vids[i].v=v.views==null?'Watch on Instagram':fmt(v.views)+' views';vids[i].u=esc(safe(v.url));vids[i].img=esc(safe(v.thumb))}});
     draw();
   }).catch(()=>{});
   const ic={
