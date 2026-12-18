@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Epsilon Studio website</title>
-<meta name="claude:search" content="A dark, sharp website for a small game studio called Epsilon Studio. It opens with a wide silver emblem banner, a live stats bar, the top short-form video from each platform, socials, a Discord invite band and a team section. Styled like a gaming studio landing page in black, white and red.">
+<meta name="claude:search" content="A dark, sharp website for a small game studio called Epsilon Studio. It opens with a wide silver emblem banner, a live stats bar, the top short-form video from each platform, socials, and a Discord invite band. Styled like a gaming studio landing page in black, white and red.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -109,15 +109,6 @@ nav .btn{min-height:40px;padding:0 16px}
 .discord .big{position:absolute;right:-6%;top:-30%;width:60%;opacity:.12;pointer-events:none}
 @media(max-width:860px){.discord .wrap{grid-template-columns:minmax(0,1fr)}}
 
-/* team */
-.team .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.mem{border:1px solid var(--line);background:var(--bg2);padding-bottom:18px;clip-path:polygon(0 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%)}
-.mem .av{aspect-ratio:1/1;display:grid;place-items:center;font-family:Michroma,sans-serif;font-size:clamp(36px,5vw,58px);color:#000;position:relative;overflow:hidden}
-.mem .av::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-30deg,transparent 0 22px,rgba(0,0,0,.07) 22px 24px)}
-.mem h3{padding:18px 18px 4px}
-.mem p{padding:0 18px;color:var(--dim);font-size:15px}
-@media(max-width:900px){.team .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-
 footer{border-top:1px solid var(--line);padding:36px max(5vw,16px)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center;color:var(--dim);font-size:14px}
 footer .logo{display:flex;align-items:center;gap:10px;color:var(--ink)}
@@ -130,7 +121,7 @@ footer img{width:34px;mix-blend-mode:screen}
   <div class="wrap">
     <a class="logo" href="#top"><img src="emblem.png" alt=""><span>EPSILON</span></a>
     <div class="links">
-      <a href="#videos">Videos</a><a href="#socials">Socials</a><a href="#team">Team</a>
+      <a href="#videos">Videos</a><a href="#socials">Socials</a>
     </div>
     <a class="btn red" href="https://discord.gg/VK5V2TDzB">Join Discord</a>
   </div>
@@ -142,7 +133,7 @@ footer img{width:34px;mix-blend-mode:screen}
     <div>
       <span class="tag">Game studio on Roblox</span>
       <h1 style="margin-top:20px">Epsilon Studio</h1>
-      <p class="lead">Four friends building games on Roblox and making the videos along the way. Follow everything we make from day one.</p>
+      <p class="lead">Building games on Roblox and making videos along the way.</p>
       <div class="ctas">
         <a class="btn solid" href="#videos">Watch our videos</a>
         <a class="btn" href="https://discord.gg/VK5V2TDzB">Join the Discord</a>
@@ -167,7 +158,6 @@ footer img{width:34px;mix-blend-mode:screen}
       </div>
           </div>
     <div class="reel" id="reel"></div>
-    <p class="note">Placeholders until the first videos are posted.</p>
   </div>
 </section>
 
@@ -191,13 +181,6 @@ footer img{width:34px;mix-blend-mode:screen}
       <div class="role"><b>Tester</b><span>Play early builds and help us fix them</span></div>
       <div class="role"><b>Community feedback</b><span>Tell us what game you want to see next</span></div>
     </div>
-  </div>
-</section>
-
-<section class="team band" id="team">
-  <div class="wrap">
-    <div class="head"><div><h2>The team</h2><p>Four of us, one studio. We design, build, film and edit everything ourselves.</p></div></div>
-    <div class="grid" id="mem"></div>
   </div>
 </section>
 
@@ -244,13 +227,6 @@ footer img{width:34px;mix-blend-mode:screen}
   ];
   document.getElementById('soc').innerHTML=socs.map(s=>`<a class="soc" href="${s.u||'#socials'}">${ic[s.i]}<span><b>${s.n}</b><span>${s.h}</span></span></a>`).join('');
 
-  const team=[
-    {n:'Luis',r:'Role to add',c:'#ffffff'},
-    {n:'Gabe2car',r:'Role to add',c:'#ff2d46'},
-    {n:'Eric',r:'Role to add',c:'#ffffff'},
-    {n:'Astro0x',r:'Role to add',c:'#ff2d46'}
-  ];
-  document.getElementById('mem').innerHTML=team.map(m=>`<div class="mem"><div class="av" style="background:${m.c};color:${m.c==='#ffffff'?'#000':'#fff'}">${m.n[0]}</div><h3>${m.n}</h3><p>${m.r}</p></div>`).join('');
 }
 </script>
 </body>
