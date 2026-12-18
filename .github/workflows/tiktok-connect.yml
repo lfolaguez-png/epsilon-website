@@ -20,7 +20,7 @@ jobs:
           TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
           TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
           CODE: ${{ inputs.code }}
-          REDIRECT_URI: https://lfolaguez-png.github.io/epsilon-website/tiktok-callback.html
+          REDIRECT_URI: https://epsilonstudio.games/tiktok-callback.html
       - run: node scripts/update.mjs
         env:
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
