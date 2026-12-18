@@ -14,6 +14,7 @@ async function getJSON(url, opts = {}) {
   if (!res.ok) throw new Error(`${res.status} ${url.split('?')[0]}: ${JSON.stringify(body).slice(0, 300)}`);
   return body;
 }
+const short = t => { const s = String(t || '').split(/(?<=[.!?])\s|\n/)[0].trim(); return s.length > 90 ? s.slice(0, 87).trimEnd() + '...' : s; };
 const top = list => list.reduce((a, b) => (b && (!a || b.views > a.views) ? b : a), null);
 
 // YouTube Shorts: the "UUSH" playlist holds a channel's Shorts.
@@ -75,7 +76,7 @@ async function tiktok() {
     });
     const d = r.data || {};
     vids.push(...(d.videos || []).map(v => ({
-      title: v.title || v.video_description || 'TikTok',
+      title: short(v.title || v.video_description) || 'TikTok',
       views: v.view_count || 0,
       url: v.share_url,
       thumb: v.cover_image_url || ''
@@ -99,7 +100,7 @@ async function reels() {
       const ins = await getJSON(`${base}/${m.id}/insights?metric=views&access_token=${t}`);
       views = ins.data?.[0]?.values?.[0]?.value || 0;
     } catch (e) { console.warn('Reel insights:', e.message); }
-    vids.push({ title: (m.caption || 'Reel').split('\n')[0].slice(0, 90), views, url: m.permalink, thumb: m.thumbnail_url || '' });
+    vids.push({ title: short(m.caption) || 'Reel', views, url: m.permalink, thumb: m.thumbnail_url || '' });
   }
   if (vids.length) data.videos.reels = top(vids);
 }
