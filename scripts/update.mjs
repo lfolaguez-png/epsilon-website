@@ -115,9 +115,14 @@ async function reels() {
       if (!uid) throw new Error('no Instagram account id');
       media = await getJSON(`${b}/${uid}/media?fields=id,caption,media_product_type,permalink,thumbnail_url&limit=100&access_token=${t}`);
       base = b; id = uid; break;
-    } catch (e) { lastErr = e; }
+    } catch (e) { lastErr = e; console.warn(`Instagram via ${b}:`, e.message); }
   }
-  if (!media) throw lastErr;
+  if (!media) {
+    for (const q of ['me?fields=id,name', 'me?fields=id,username,user_id,account_type', 'me/accounts?fields=id,name,instagram_business_account', 'me/businesses?fields=id,name']) {
+      for (const b of bases) { try { console.log('IG debug', b, q, JSON.stringify(await getJSON(`${b}/${q}&access_token=${t}`)).slice(0, 400)); } catch (e) { console.log('IG debug', b, q, e.message); } }
+    }
+    throw lastErr;
+  }
   console.log(`Instagram: account ${id} via ${base}`);
   const list = (media.data || []).filter(m => m.media_product_type === 'REELS');
   const vids = [];
