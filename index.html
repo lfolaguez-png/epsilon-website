@@ -68,20 +68,32 @@ nav .btn{min-height:40px;padding:0 16px}
 .live{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--red);margin-right:8px;vertical-align:middle}
 
 /* videos */
-.videos{background:var(--bg2);border-block:1px solid var(--line)}
+.videos{position:relative;overflow:hidden;background:radial-gradient(60% 55% at 50% 0%,rgba(255,45,70,.14),transparent 70%),linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/48px 48px,var(--bg2);border-block:1px solid var(--line)}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:32px}
 .head p{color:var(--dim);max-width:34em;margin-top:10px}
-.reel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;max-width:960px}
-.vdesc{margin:10px 0 0;color:var(--dim);font-size:16px;max-width:560px}
-@media(max-width:640px){.reel{grid-template-columns:minmax(0,1fr);gap:24px;max-width:320px;margin:0 auto}}
-.vid{display:block;aspect-ratio:9/16;position:relative;border:1px solid var(--line);background:#000;overflow:hidden;text-decoration:none}
+.vhead{text-align:center;margin:0 auto 44px;max-width:640px}
+.vhead h2{margin-top:14px;font-size:clamp(30px,4.4vw,54px)}
+.vhead h2::after{content:"";display:block;width:64px;height:3px;background:var(--red);margin:18px auto 0}
+.vdesc{margin:18px auto 0;color:var(--dim);font-size:17px;max-width:520px}
+.reel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;max-width:1000px;margin:0 auto}
+@media(max-width:640px){.reel{grid-template-columns:minmax(0,1fr);gap:28px;max-width:320px}}
+.vid{display:block;aspect-ratio:9/16;position:relative;border:1px solid #2c2c34;background:#000;overflow:hidden;text-decoration:none;clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.vid:hover,.vid:focus-visible{transform:translateY(-6px);border-color:var(--red);box-shadow:0 18px 40px -12px rgba(255,45,70,.45)}
 .vid svg{position:absolute;inset:0;width:100%;height:100%}
-.vid .meta{position:absolute;left:0;right:0;bottom:0;padding:16px;background:linear-gradient(transparent,rgba(0,0,0,.9))}
+.vid img{transition:transform .5s ease}
+.vid:hover img{transform:scale(1.05)}
+.vid::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--red);transition:width .3s ease}
+.vid:hover::after{width:100%}
+.vid .meta{position:absolute;left:0;right:0;bottom:0;padding:56px 18px 18px;background:linear-gradient(transparent,rgba(0,0,0,.92) 45%)}
 .vid .meta b{display:block;font-size:16px;line-height:1.3}
-.vid .meta span{font-size:13px;color:var(--dim)}
-.vid .plat{position:absolute;top:12px;left:12px;font-size:13px;font-weight:700;background:rgba(0,0,0,.7);border:1px solid #444;padding:3px 9px}
-.vid .play{position:absolute;left:50%;top:44%;width:58px;height:58px;margin:-29px 0 0 -29px;border:2px solid #fff;border-radius:50%;display:grid;place-items:center}
+.vid .meta span{display:inline-block;margin-top:8px;font-size:13px;font-weight:700;color:#fff;letter-spacing:.02em}
+.vid .meta span::after{content:" \2192";color:var(--red)}
+.vid .plat{position:absolute;top:14px;left:14px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:rgba(0,0,0,.75);border:1px solid #444;padding:4px 10px;display:flex;align-items:center;gap:7px;z-index:1}
+.vid .plat::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red)}
+.vid .play{position:absolute;left:50%;top:44%;width:62px;height:62px;margin:-31px 0 0 -31px;border:2px solid #fff;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.35);backdrop-filter:blur(4px);transition:background .25s,border-color .25s,transform .25s}
+.vid:hover .play{background:var(--red);border-color:var(--red);transform:scale(1.08)}
 .vid .play::after{content:"";border-left:16px solid #fff;border-block:10px solid transparent;margin-left:4px}
+.vfollow{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:44px}
 .reelnav{display:flex;gap:8px}
 .reelnav button{width:48px;height:48px;background:transparent;border:1px solid #555;color:#fff;font-size:20px;cursor:pointer}
 .reelnav button:hover{border-color:#fff}
@@ -152,13 +164,17 @@ footer img{width:34px;mix-blend-mode:screen}
 
 <section class="videos band" id="videos">
   <div class="wrap">
-    <div class="head">
-      <div>
-        <h2>Videos</h2>
-        <p class="vdesc">Short clips of what we're building on Roblox, posted on TikTok, YouTube and Instagram.</p>
-      </div>
-          </div>
+    <div class="vhead">
+      <span class="tag">Latest drops</span>
+      <h2>Videos</h2>
+      <p class="vdesc">Short clips of what we're building on Roblox, posted on TikTok, YouTube and Instagram.</p>
+    </div>
     <div class="reel" id="reel"></div>
+    <div class="vfollow">
+      <a class="btn" href="https://www.tiktok.com/@epsilonstudio">TikTok</a>
+      <a class="btn" href="https://www.youtube.com/@EpsilonStudio-l2h">YouTube</a>
+      <a class="btn" href="https://www.instagram.com/epsilonstudiobusiness/">Instagram</a>
+    </div>
   </div>
 </section>
 
@@ -196,8 +212,8 @@ footer img{width:34px;mix-blend-mode:screen}
 {
   const vids=[
     {p:'TikTok',t:'Our TikTok',v:'First video coming soon',u:'#videos',c:'#ff2d46'},
-    {p:'YouTube Shorts',t:'Our YouTube Short',v:'First video coming soon',u:'#videos',c:'#ffffff'},
-    {p:'Reels',t:'Our Instagram Reel',v:'First video coming soon',u:'#videos',c:'#ff2d46'}
+    {p:'YouTube',t:'Our YouTube Short',v:'First video coming soon',u:'#videos',c:'#ffffff'},
+    {p:'Instagram',t:'Our Instagram Reel',v:'First video coming soon',u:'#videos',c:'#ff2d46'}
   ];
   const art=(c,i)=>`<svg viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice"><rect width="90" height="160" fill="#101014"/><circle cx="${20+i*13%60}" cy="${40+i*17%50}" r="38" fill="${c}" opacity=".18"/><path d="M0 120 q22-14 45-4 q22-12 45 2 v42 h-90z" fill="#1d1d23"/><path d="M${50+i*5%20} 22 l-8 20 h6 l-10 22 l18-28 h-7 l6-14z" fill="${c}" opacity=".7"/></svg>`;
   const fmt=n=>Intl.NumberFormat('en',{notation:'compact',maximumFractionDigits:1}).format(n||0);
