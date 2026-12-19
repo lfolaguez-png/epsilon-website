@@ -41,10 +41,11 @@ nav .btn{min-height:40px;padding:0 16px}
 @media(max-width:760px){nav .links{display:none}}
 
 /* hero */
-.hero{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 75% 40%,#1c1c24 0%,#0a0a0d 45%,#050506 75%);border-bottom:1px solid var(--line)}
+.hero{position:relative;overflow:hidden;background:#04040a;border-bottom:1px solid var(--line)}
 .hero{padding-top:clamp(32px,4vw,56px)}
 .hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
-.hero h1{font-size:clamp(30px,4.4vw,52px)}
+.hero h1{font-size:clamp(34px,5.4vw,68px);text-shadow:0 2px 30px rgba(0,0,0,.9)}
+.hero .lead{text-shadow:0 1px 14px #000}
 .hero .lead{font-size:clamp(17px,1.6vw,20px);color:var(--dim);max-width:34em;margin:18px auto 30px}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 .hero .art{position:relative;aspect-ratio:1/1;width:min(100%,78vh,860px);margin-bottom:28px;order:-1}
@@ -58,16 +59,16 @@ nav .btn{min-height:40px;padding:0 16px}
 
 .banner{background:#000;border-bottom:1px solid var(--line)}
 .banner img{width:100%;aspect-ratio:3/1;min-height:200px;max-height:72vh;object-fit:cover;object-position:center}
-.herovid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85;pointer-events:none}
-.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 50% 50%,rgba(5,5,6,.62),rgba(5,5,6,.3) 60%,rgba(5,5,6,.75)),linear-gradient(rgba(5,5,6,.7),transparent 25%,transparent 75%,rgba(5,5,6,.9))}
-.hero.band{padding-block:clamp(72px,11vw,160px)}
+.herovid{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(34% 44% at 50% 50%,rgba(4,4,10,.78),rgba(4,4,10,.45) 60%,transparent),linear-gradient(rgba(5,5,6,.75),transparent 22%,transparent 80%,rgba(5,5,6,.95))}
+.hero.band{padding-block:clamp(96px,14vw,210px)}
 .hero .tag,.hero h1,.hero .lead,.hero .ctas{animation:rise .9s both}
 .hero h1{animation-delay:.12s}.hero .lead{animation-delay:.24s}.hero .ctas{animation-delay:.36s}
 @keyframes rise{from{opacity:0;transform:translateY(22px)}}
 /* reveal on scroll */
 .js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease var(--d,0s),transform .7s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
 .js .rv.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.hero .tag,.hero h1,.hero .lead,.hero .ctas{animation:none}.herovid{display:none}}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.hero .tag,.hero h1,.hero .lead,.hero .ctas{animation:none}}
 /* stats */
 .stats{background:#2a2a30;color:var(--ink)}
 .stats .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;text-align:center}
@@ -191,7 +192,7 @@ footer img{width:34px;mix-blend-mode:screen}
 
 <div class="banner"><img src="banner.jpg" alt="Epsilon emblem in silver over a dark orbit"></div>
 <header class="hero band" id="top">
-  <video class="herovid" autoplay muted loop playsinline preload="metadata" poster="assets/hero.jpg" aria-hidden="true" tabindex="-1"><source src="assets/hero.mp4" type="video/mp4"></video>
+  <canvas class="herovid" id="space" aria-hidden="true"></canvas>
   <div class="wrap">
     <div>
       <span class="tag">Game studio on Roblox</span>
@@ -311,6 +312,58 @@ footer img{width:34px;mix-blend-mode:screen}
     document.getElementById('log').innerHTML=l.slice(0,3).map((x,i)=>`<article class="post rv" style="--d:${i*.08}s"><time datetime="${esc(x.date)}">${day(x.date)}<em>${esc(x.tag)}</em></time><h3>${esc(x.title)}</h3><p>${esc(x.body)}</p>${x.url&&safe(x.url)!=='#videos'?`<a href="${esc(safe(x.url))}">Watch it</a>`:''}</article>`).join('');watch();
   }).catch(()=>{});
   watch();
+}
+// Hero: three black holes on a figure-eight orbit, bending a grid. Drawn live, so it is sharp on any screen.
+{
+  const cv=document.getElementById('space'),g=cv.getContext('2d');
+  const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  // One period of the figure-eight three-body orbit, precomputed and looped (never drifts).
+  const N=720,orbit=[];
+  {
+    let p=[[0.97000436,-0.24308753],[-0.97000436,0.24308753],[0,0]];
+    const v3=[-0.93240737,-0.86473146];
+    let v=[[-v3[0]/2,-v3[1]/2],[-v3[0]/2,-v3[1]/2],v3.slice()];
+    const acc=()=>p.map((a,i)=>{let ax=0,ay=0;p.forEach((b,j)=>{if(i===j)return;const dx=b[0]-a[0],dy=b[1]-a[1],r=Math.hypot(dx,dy);ax+=dx/(r*r*r);ay+=dy/(r*r*r)});return[ax,ay]});
+    const T=6.32591398,sub=40,dt=T/(N*sub);let a=acc();
+    for(let n=0;n<N;n++){orbit.push(p.map(q=>q.slice()));for(let k=0;k<sub;k++){v=v.map((q,i)=>[q[0]+a[i][0]*dt/2,q[1]+a[i][1]*dt/2]);p=p.map((q,i)=>[q[0]+v[i][0]*dt,q[1]+v[i][1]*dt]);a=acc();v=v.map((q,i)=>[q[0]+a[i][0]*dt/2,q[1]+a[i][1]*dt/2])}}
+  }
+  const cols=[[255,255,255],[255,45,70],[255,214,102]];
+  const stars=Array.from({length:150},()=>[Math.random(),Math.random(),Math.random()*1.3+.3,Math.random()*6.28]);
+  let W=0,H=0,dpr=1,bod=[],trails=[[],[],[]],on=true,t0=performance.now();
+  const size=()=>{dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0)};
+  const tilt=1.02,ct=Math.cos(tilt),st=Math.sin(tilt);
+  const height=(x,z)=>{let y=0;for(const b of bod){const dx=x-b[0],dz=z-b[1];y-=1.5/Math.sqrt(dx*dx+dz*dz+.5)}return y};
+  const proj=(x,y,z)=>{const y2=y*ct-z*st,z2=y*st+z*ct+15,f=Math.max(W,H*1.9)*.92/z2;return[W/2+x*f,H*.46-y2*f,f]};
+  const frame=now=>{
+    const t=Math.max(0,now-t0)/1000,u=(t/26%1)*N,i0=Math.floor(u),fr=u-i0,rot=t*.035,cr=Math.cos(rot),sr=Math.sin(rot);
+    const A=orbit[i0],B=orbit[(i0+1)%N];
+    bod=A.map((q,i)=>{const x=(q[0]+(B[i][0]-q[0])*fr)*4.6,z=(q[1]+(B[i][1]-q[1])*fr)*6.2;return[x*cr-z*sr,x*sr+z*cr]});
+    g.clearRect(0,0,W,H);
+    for(const s of stars){g.globalAlpha=.25+.35*Math.sin(t*.8+s[3])**2;g.fillStyle='#fff';g.fillRect(s[0]*W,s[1]*H*.6,s[2],s[2])}
+    g.globalAlpha=1;g.lineWidth=1;
+    const X0=-24,X1=24,Z0=-9,Z1=26,step=1;
+    for(let z=Z0;z<=Z1;z+=step){g.beginPath();for(let x=X0;x<=X1;x+=.5){const q=proj(x,height(x,z),z);x===X0?g.moveTo(q[0],q[1]):g.lineTo(q[0],q[1])}g.strokeStyle=`rgba(96,116,255,${Math.max(.05,.5-(z-Z0)/(Z1-Z0)*.46)})`;g.stroke()}
+    for(let x=X0;x<=X1;x+=step){for(let k=0;k<4;k++){const za=Z0+(Z1-Z0)*k/4,zb=Z0+(Z1-Z0)*(k+1)/4;g.beginPath();for(let z=za;z<=zb+.01;z+=.5){const q=proj(x,height(x,z),z);z===za?g.moveTo(q[0],q[1]):g.lineTo(q[0],q[1])}g.strokeStyle=`rgba(96,116,255,${.44-k*.11})`;g.stroke()}}
+    bod.forEach((b,i)=>{const y=height(b[0],b[1])*.55,tr=trails[i];tr.push([b[0],y,b[1]]);if(tr.length>150)tr.shift()});
+    g.lineCap='round';
+    trails.forEach((tr,i)=>{const c=cols[i];for(let k=1;k<tr.length;k++){const a=proj(...tr[k-1]),b=proj(...tr[k]),m=k/tr.length;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.strokeStyle=`rgba(${c},${m*m*.75})`;g.lineWidth=Math.max(1,b[2]*.11*m);g.stroke()}});
+    bod.map((b,i)=>[proj(b[0],height(b[0],b[1])*.55,b[1]),i]).sort((a,b)=>a[0][2]-b[0][2]).forEach(([q,i])=>{
+      const c=cols[i],r=q[2]*.27;
+      g.globalCompositeOperation='lighter';
+      let gr=g.createRadialGradient(q[0],q[1],r*.4,q[0],q[1],r*5.5);gr.addColorStop(0,`rgba(${c},.55)`);gr.addColorStop(.25,`rgba(${c},.16)`);gr.addColorStop(1,`rgba(${c},0)`);
+      g.fillStyle=gr;g.beginPath();g.arc(q[0],q[1],r*5.5,0,6.283);g.fill();
+      g.globalCompositeOperation='source-over';
+      g.save();g.translate(q[0],q[1]);g.scale(1,.42);
+      g.strokeStyle=`rgba(${c},.95)`;g.lineWidth=r*.5;g.shadowColor=`rgb(${c})`;g.shadowBlur=r*1.6;g.beginPath();g.arc(0,0,r*1.75,0,6.283);g.stroke();
+      g.restore();
+      g.fillStyle='#000';g.beginPath();g.arc(q[0],q[1]-r*.1,r*.8,0,6.283);g.fill();
+      g.strokeStyle=`rgba(${c},.9)`;g.lineWidth=Math.max(1,r*.09);g.beginPath();g.arc(q[0],q[1]-r*.1,r*.8,0,6.283);g.stroke();
+    });
+    if(on&&!still)requestAnimationFrame(frame);
+  };
+  size();addEventListener('resize',()=>{size();if(still||!on)frame(performance.now())});
+  new IntersectionObserver(e=>{const was=on;on=e[0].isIntersecting;if(on&&!was&&!still)requestAnimationFrame(frame)}).observe(cv);
+  if(still){t0=performance.now()-9000;for(let k=0;k<150;k++)frame(t0+9000-(150-k)*16)}else requestAnimationFrame(frame);
 }
 </script>
 </body>
