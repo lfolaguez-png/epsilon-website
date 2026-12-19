@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devlog · Epsilon Studio</title>
+<meta name="description" content="Short notes from Epsilon Studio on what we made in Roblox and how.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+
+:root{color-scheme:dark;--bg:#050506;--bg2:#0d0d10;--line:#222228;--ink:#f4f4f6;--dim:#a3a3ad;--red:#ff2d46;--white:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.disp{font-family:Michroma,"Eurostile","Arial Black",sans-serif;font-weight:400;line-height:1.1;margin:0}
+h2{font-size:clamp(26px,3.6vw,42px)}
+h3{font-size:18px}
+p{margin:0}
+a{color:inherit}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;font:700 15px Inter,sans-serif;text-decoration:none;border:1px solid var(--white);color:var(--white);clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);transition:background .2s,color .2s}
+.btn.solid{background:var(--white);color:#000}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn:hover{background:var(--white);color:#000}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:4px 10px;background:var(--red);color:#fff;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+.ph{display:inline-block;font-size:13px;color:var(--dim);border:1px dashed #55555f;padding:2px 8px;margin-top:6px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:rgba(5,5,6,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px;padding-inline:max(5vw,16px)}
+nav .logo{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+nav .logo img{width:40px;height:40px;mix-blend-mode:screen}
+nav .logo span{font-family:Michroma,sans-serif;font-size:15px;letter-spacing:.3em}
+nav .links{display:flex;gap:22px}
+nav .links a{text-decoration:none;color:var(--dim);font-weight:500}
+nav .links a:hover{color:var(--white)}
+nav .btn{min-height:40px;padding:0 16px}
+@media(max-width:760px){nav .links{display:none}}
+
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:40px}
+.head p{color:var(--dim);max-width:34em;margin-top:10px}
+.head h1{font-size:clamp(30px,4.4vw,54px);margin-top:14px}
+/* reveal on scroll */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease var(--d,0s),transform .7s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.hero .tag,.hero h1,.hero .lead,.hero .ctas{animation:none}.herovid{display:none}}
+/* devlog */
+.devlog{background:var(--bg2);border-block:1px solid var(--line)}
+.head .more{font-weight:700;text-decoration:none;font-size:15px}
+.head .more::after{content:" \2192";color:var(--red)}
+.log{display:grid;gap:0;border-left:1px solid #33333c;margin-left:6px}
+.post{position:relative;padding:0 0 34px 30px;max-width:760px}
+.post:last-child{padding-bottom:0}
+.post::before{content:"";position:absolute;left:-6px;top:6px;width:11px;height:11px;background:var(--red);transform:rotate(45deg)}
+.post time{font:12px Michroma,sans-serif;letter-spacing:.08em;color:var(--dim)}
+.post time em{font-style:normal;color:var(--red);margin-left:10px}
+.post h3{margin:8px 0 8px;font-size:20px}
+.post p{color:#c4c4cc}
+.post a{display:inline-block;margin-top:10px;font-size:14px;font-weight:700;text-decoration:none}
+.post a::after{content:" \2192";color:var(--red)}
+@media(prefers-reduced-motion:reduce){.build.open .chip::before{animation:none}}
+.devlog{background:radial-gradient(60% 40% at 50% 0%,rgba(255,45,70,.12),transparent 70%),var(--bg);border:0;min-height:70vh}
+footer{border-top:1px solid var(--line);padding:36px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center;color:var(--dim);font-size:14px}
+footer .logo{display:flex;align-items:center;gap:10px;color:var(--ink)}
+footer img{width:34px;mix-blend-mode:screen}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="./"><img src="emblem.png" alt=""><span>EPSILON</span></a>
+    <div class="links">
+      <a href="./#videos">Videos</a><a href="./#builds">Builds</a><a href="devlog.html" style="color:#fff">Devlog</a>
+    </div>
+    <a class="btn red" href="https://discord.gg/VK5V2TDzB">Join Discord</a>
+  </div>
+</nav>
+
+<main class="devlog band">
+  <div class="wrap">
+    <div class="head"><div><span class="tag">Behind the builds</span><h1>Devlog</h1><p>Short notes on what we made and how. Newest first.</p></div></div>
+    <div class="log" id="log"></div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="logo"><img src="emblem.png" alt=""><span class="disp" style="font-size:13px;letter-spacing:.3em">EPSILON</span></span>
+    <span>© 2026 Epsilon Studio. Not affiliated with Roblox Corporation. <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></span>
+  </div>
+</footer>
+
+<script>
+{
+  const esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+  const safe=u=>/^https:\/\//.test(u||'')?u:'';
+  const day=d=>new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+  document.documentElement.classList.add('js');
+  fetch('devlog.json',{cache:'no-store'}).then(r=>r.json()).then(l=>{
+    document.getElementById('log').innerHTML=l.map((x,i)=>`<article class="post rv" style="--d:${Math.min(i,4)*.08}s"><time datetime="${esc(x.date)}">${day(x.date)}<em>${esc(x.tag)}</em></time><h3>${esc(x.title)}</h3><p>${esc(x.body)}</p>${safe(x.url)?`<a href="${esc(safe(x.url))}">Watch it</a>`:''}</article>`).join('');
+    document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+  }).catch(()=>{document.getElementById('log').textContent='Posts could not load. Try refreshing.'});
+}
+</script>
+</body>
+</html>

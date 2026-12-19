@@ -1,0 +1,6 @@
+[
+  {"name": "Black holes", "ask": "Three black holes colliding, with the same gravity math as a real simulation.", "status": "Built", "url": "https://www.youtube.com/shorts/J-TQSmpX7sc"},
+  {"name": "Drone lab", "ask": "A drone that fights wind and gusts while carrying a swinging load.", "status": "Built", "url": "https://www.youtube.com/shorts/GeFFXvCMQqI"},
+  {"name": "Pulsars", "ask": "A star collapses into a pulsar spinning 30 times a second. Then we made three.", "status": "Built", "url": "https://www.youtube.com/shorts/ygJqKbmnaUI"},
+  {"name": "Your idea", "ask": "Comment what you want to see on any of our videos. The best ones get built next.", "status": "Open", "url": "#videos"}
+]

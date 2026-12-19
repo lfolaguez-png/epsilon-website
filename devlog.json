@@ -1,0 +1,7 @@
+[
+  {"date": "2026-12-19", "tag": "Video", "title": "Pulsars, times three", "body": "A star dies, collapses, and becomes a pulsar spinning 30 times a second. We rebuilt that in Roblox, then put three of them in the same scene to see what happens. It is our most watched Short so far.", "url": "https://www.youtube.com/shorts/ygJqKbmnaUI"},
+  {"date": "2026-12-17", "tag": "Site", "title": "This website is live", "body": "epsilonstudio.games is up. The video cards update by themselves every 15 minutes, so what you see here is always the newest stuff. The stats bar will start counting once our first game opens."},
+  {"date": "2026-12-17", "tag": "Video", "title": "A drone lab with real wind", "body": "We took a drone physics lab and moved it into Roblox: thrust, drag, gusts and a load swinging underneath. Fun trick from this one: Studio was too slow to record smoothly, so we ran the sim in slow motion and sped the footage back up.", "url": "https://www.youtube.com/shorts/GeFFXvCMQqI"},
+  {"date": "2026-12-17", "tag": "Video", "title": "Three black holes, one Roblox place", "body": "Our first build. Three black holes orbit, one gets flung out, and the last two spiral in and merge. It runs on the same math as the real simulation, just written in Luau.", "url": "https://www.youtube.com/shorts/J-TQSmpX7sc"},
+  {"date": "2026-12-15", "tag": "Studio", "title": "Epsilon is official", "body": "We picked a name and a plan: build our first Roblox game over the winter, and post short videos of everything we make along the way."}
+]
