@@ -86,6 +86,7 @@ nav .btn{min-height:40px;padding:0 16px}
 .vid:hover::after{width:100%}
 .vid .meta{position:absolute;left:0;right:0;bottom:0;padding:56px 18px 18px;background:linear-gradient(transparent,rgba(0,0,0,.92) 45%)}
 .vid .meta b{display:block;font-size:16px;line-height:1.3}
+.vid .kind{display:inline-block;font-style:normal;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--red);padding:3px 8px;margin-bottom:10px;clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%)}
 .vid .meta span{display:inline-block;margin-top:8px;font-size:13px;font-weight:700;color:#fff;letter-spacing:.02em}
 .vid .meta span::after{content:" \2192";color:var(--red)}
 .vid .plat{position:absolute;top:14px;left:14px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:rgba(0,0,0,.75);border:1px solid #444;padding:4px 10px;display:flex;align-items:center;gap:7px;z-index:1}
@@ -211,15 +212,15 @@ footer img{width:34px;mix-blend-mode:screen}
 <script>
 {
   const vids=[
-    {p:'TikTok',t:'Our TikTok',v:'First video coming soon',u:'#videos',c:'#ff2d46'},
-    {p:'YouTube',t:'Our YouTube Short',v:'First video coming soon',u:'#videos',c:'#ffffff'},
-    {p:'Instagram',t:'Our Instagram Reel',v:'First video coming soon',u:'#videos',c:'#ff2d46'}
+    {k:'Most viewed',p:'TikTok',t:'Our TikTok',v:'First video coming soon',u:'#videos',c:'#ff2d46'},
+    {k:'Most liked',p:'YouTube',t:'Our YouTube Short',v:'First video coming soon',u:'#videos',c:'#ffffff'},
+    {k:'Latest',p:'Instagram',t:'Our Instagram Reel',v:'First video coming soon',u:'#videos',c:'#ff2d46'}
   ];
   const art=(c,i)=>`<svg viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice"><rect width="90" height="160" fill="#101014"/><circle cx="${20+i*13%60}" cy="${40+i*17%50}" r="38" fill="${c}" opacity=".18"/><path d="M0 120 q22-14 45-4 q22-12 45 2 v42 h-90z" fill="#1d1d23"/><path d="M${50+i*5%20} 22 l-8 20 h6 l-10 22 l18-28 h-7 l6-14z" fill="${c}" opacity=".7"/></svg>`;
   const fmt=n=>Intl.NumberFormat('en',{notation:'compact',maximumFractionDigits:1}).format(n||0);
   const esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
   const safe=u=>/^https:\/\//.test(u||'')?u:'#videos';
-  const draw=()=>{document.getElementById('reel').innerHTML=vids.map((v,i)=>`<a class="vid" href="${v.u}">${art(v.c,i)}${v.img&&v.img!=='#videos'?`<img src="${v.img}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`:''}<span class="plat">${v.p}</span><span class="play"></span><span class="meta"><b>${v.t}</b><span>${v.v}</span></span></a>`).join('')};
+  const draw=()=>{document.getElementById('reel').innerHTML=vids.map((v,i)=>`<a class="vid" href="${v.u}">${art(v.c,i)}${v.img&&v.img!=='#videos'?`<img src="${v.img}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`:''}<span class="plat">${v.p}</span><span class="play"></span><span class="meta"><em class="kind">${v.k}</em><b>${v.t}</b><span>${v.v}</span></span></a>`).join('')};
   draw();
   fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
     const st=d.stats||{};

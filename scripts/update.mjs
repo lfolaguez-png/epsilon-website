@@ -55,7 +55,8 @@ async function youtube() {
     })));
   }
   analytics.youtube = vids;
-  if (vids.length) { const t = top(vids); data.videos.youtube = { title: t.title, views: t.views, url: t.url, thumb: t.thumb }; }
+  // YouTube card = most-liked Short (ties go to more views).
+  if (vids.length) { const t = vids.reduce((a, b) => (b.likes > a.likes || (b.likes === a.likes && b.views > a.views) ? b : a)); data.videos.youtube = { title: t.title, views: t.views, likes: t.likes, url: t.url, thumb: t.thumb }; }
 }
 
 // TikTok Display API (needs an approved app and a refresh token from a one-time login).
