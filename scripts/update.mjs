@@ -126,19 +126,22 @@ async function reels() {
   console.log(`Instagram: account ${id} via ${base}`);
   const list = (media.data || []).filter(m => m.media_product_type === 'REELS');
   const vids = [];
+  let insightsOk = false;
   for (const m of list) {
-    let views = 0;
+    let views = null;
     for (const metric of ['views', 'plays']) {
       try {
         const ins = await getJSON(`${base}/${m.id}/insights?metric=${metric}&access_token=${t}`);
         views = ins.data?.[0]?.values?.[0]?.value ?? ins.data?.[0]?.total_value?.value ?? 0;
+        insightsOk = true;
         break;
       } catch (e) { console.warn(`Reel insights (${metric}):`, e.message); }
     }
     vids.push({ title: short(m.caption) || 'Reel', views, url: m.permalink, thumb: m.thumbnail_url || '' });
   }
   analytics.reels = vids.map(({ thumb, ...v }) => v);
-  if (vids.length) data.videos.reels = top(vids);
+  // Without view counts we can't pick the top Reel, so keep the current card.
+  if (vids.length && insightsOk) data.videos.reels = top(vids.map(v => ({ ...v, views: v.views ?? 0 })));
 }
 
 // Roblox: live players from the public games API, all-time hours from Open Cloud analytics.
