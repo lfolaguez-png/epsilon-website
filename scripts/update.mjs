@@ -98,18 +98,38 @@ async function tiktok() {
 
 // Instagram Reels (Business or Creator account, Instagram API with Instagram Login).
 async function reels() {
-  const { IG_USER_ID: id, IG_ACCESS_TOKEN: t } = env;
-  if (!id || !t) return;
-  const base = 'https://graph.instagram.com/v21.0';
-  const media = await getJSON(`${base}/${id}/media?fields=id,caption,media_product_type,permalink,thumbnail_url&limit=100&access_token=${t}`);
+  const t = env.IG_ACCESS_TOKEN;
+  if (!t) return;
+  // Works with both Instagram-login tokens (graph.instagram.com) and
+  // Meta "Unified login" system-user tokens (graph.facebook.com).
+  const bases = ['https://graph.instagram.com/v21.0', 'https://graph.facebook.com/v21.0'];
+  let id = env.IG_USER_ID, base, media, lastErr;
+  for (const b of bases) {
+    try {
+      let uid = id;
+      if (!uid && b.includes('instagram')) uid = (await getJSON(`${b}/me?fields=user_id&access_token=${t}`)).user_id;
+      if (!uid && b.includes('facebook')) {
+        const pages = await getJSON(`${b}/me/accounts?fields=instagram_business_account&access_token=${t}`);
+        uid = (pages.data || []).map(p => p.instagram_business_account?.id).find(Boolean);
+      }
+      if (!uid) throw new Error('no Instagram account id');
+      media = await getJSON(`${b}/${uid}/media?fields=id,caption,media_product_type,permalink,thumbnail_url&limit=100&access_token=${t}`);
+      base = b; id = uid; break;
+    } catch (e) { lastErr = e; }
+  }
+  if (!media) throw lastErr;
+  console.log(`Instagram: account ${id} via ${base}`);
   const list = (media.data || []).filter(m => m.media_product_type === 'REELS');
   const vids = [];
   for (const m of list) {
     let views = 0;
-    try {
-      const ins = await getJSON(`${base}/${m.id}/insights?metric=views&access_token=${t}`);
-      views = ins.data?.[0]?.values?.[0]?.value || 0;
-    } catch (e) { console.warn('Reel insights:', e.message); }
+    for (const metric of ['views', 'plays']) {
+      try {
+        const ins = await getJSON(`${base}/${m.id}/insights?metric=${metric}&access_token=${t}`);
+        views = ins.data?.[0]?.values?.[0]?.value ?? ins.data?.[0]?.total_value?.value ?? 0;
+        break;
+      } catch (e) { console.warn(`Reel insights (${metric}):`, e.message); }
+    }
     vids.push({ title: short(m.caption) || 'Reel', views, url: m.permalink, thumb: m.thumbnail_url || '' });
   }
   analytics.reels = vids.map(({ thumb, ...v }) => v);
