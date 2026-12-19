@@ -304,6 +304,7 @@ footer img{width:34px;mix-blend-mode:screen}
   document.documentElement.classList.add('js');
   const day=d=>new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
   fetch('builds.json',{cache:'no-store'}).then(r=>r.json()).then(b=>{
+    b=[...b.filter(x=>x.status!=='Open').slice(0,3),...b.filter(x=>x.status==='Open').slice(0,1)];
     document.getElementById('bgrid').innerHTML=b.map((x,i)=>{const open=x.status==='Open';return `<a class="build rv${open?' open':''}" style="--d:${i*.08}s" href="${esc(safe(x.url)==='#videos'?'#videos':safe(x.url))}"><span class="chip">${esc(open?'Open slot':x.status)}</span><h3>${esc(x.name)}</h3><p>${esc(x.ask)}</p><span class="go">${open?'Pick a video and comment':'Watch the build'}</span></a>`}).join('');watch();
   }).catch(()=>{});
   fetch('devlog.json',{cache:'no-store'}).then(r=>r.json()).then(l=>{
