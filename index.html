@@ -71,8 +71,9 @@ nav .btn{min-height:40px;padding:0 16px}
 .videos{background:var(--bg2);border-block:1px solid var(--line)}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:32px}
 .head p{color:var(--dim);max-width:34em;margin-top:10px}
-.reel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:900px}
-@media(max-width:640px){.reel{grid-template-columns:minmax(0,1fr);max-width:320px;margin:0 auto}}
+.reel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;max-width:960px}
+.vdesc{margin:10px 0 0;color:var(--dim);font-size:16px;max-width:560px}
+@media(max-width:640px){.reel{grid-template-columns:minmax(0,1fr);gap:24px;max-width:320px;margin:0 auto}}
 .vid{display:block;aspect-ratio:9/16;position:relative;border:1px solid var(--line);background:#000;overflow:hidden;text-decoration:none}
 .vid svg{position:absolute;inset:0;width:100%;height:100%}
 .vid .meta{position:absolute;left:0;right:0;bottom:0;padding:16px;background:linear-gradient(transparent,rgba(0,0,0,.9))}
@@ -154,6 +155,7 @@ footer img{width:34px;mix-blend-mode:screen}
     <div class="head">
       <div>
         <h2>Videos</h2>
+        <p class="vdesc">Short clips of what we're building on Roblox, posted on TikTok, YouTube and Instagram.</p>
       </div>
           </div>
     <div class="reel" id="reel"></div>
