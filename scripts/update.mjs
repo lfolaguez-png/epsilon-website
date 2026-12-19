@@ -139,6 +139,9 @@ async function reels() {
     }
     vids.push({ title: short(m.caption) || 'Reel', views, url: m.permalink, thumb: m.thumbnail_url || '' });
   }
+  if (list.length && !insightsOk) {
+    try { console.log('IG token permissions:', JSON.stringify((await getJSON(`${base}/me/permissions?access_token=${t}`)).data)); } catch (e) { console.log('IG permissions check:', e.message); }
+  }
   analytics.reels = vids.map(({ thumb, ...v }) => v);
   // Without view counts we can't pick the top Reel, so keep the current card.
   if (vids.length && insightsOk) data.videos.reels = top(vids.map(v => ({ ...v, views: v.views ?? 0 })));
