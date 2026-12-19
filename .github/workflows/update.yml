@@ -19,7 +19,7 @@ jobs:
           YT_HANDLE: '@EpsilonStudio-l2h'
           TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
           TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
-          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID || '17841411067234501' }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           ROBLOX_UNIVERSE_IDS: ${{ secrets.ROBLOX_UNIVERSE_IDS }}
           ROBLOX_API_KEY: ${{ secrets.ROBLOX_API_KEY }}
