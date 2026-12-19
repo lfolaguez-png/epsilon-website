@@ -169,7 +169,14 @@ async function roblox() {
   data.stats.hoursPlayed = Math.round(hours);
 }
 
-for (const [name, fn] of Object.entries({ youtube, tiktok, reels, roblox })) {
+// Discord: public invite lookup gives member and online counts (no token needed).
+async function discord() {
+  const code = env.DISCORD_INVITE || 'VK5V2TDzB';
+  const r = await getJSON(`https://discord.com/api/v10/invites/${code}?with_counts=true`);
+  if (r.approximate_member_count) data.discord = { members: r.approximate_member_count, online: r.approximate_presence_count || 0 };
+}
+
+for (const [name, fn] of Object.entries({ youtube, tiktok, reels, roblox, discord })) {
   try { await fn(); } catch (e) { console.error(`${name} failed:`, e.message); }
 }
 data.updated = new Date().toISOString();
